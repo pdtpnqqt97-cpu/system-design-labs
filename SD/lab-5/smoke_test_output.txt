@@ -1,0 +1,303 @@
+
+### GET /v1/stocks/trending?category=gainers&limit=3
+-> 200
+{
+  "category": "gainers",
+  "asOf": "2026-11-05T15:45:00Z",
+  "items": [
+    {
+      "rank": 1,
+      "symbol": "NVDA",
+      "name": "NVIDIA Corporation",
+      "price": "201.12",
+      "changePct": "4.31",
+      "dayVolume": 312004500,
+      "providerTime": "2026-11-05T15:45:00Z",
+      "state": "delayed"
+    },
+    {
+      "rank": 2,
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "price": "256.70",
+      "changePct": "3.85",
+      "dayVolume": 60100200,
+      "providerTime": "2026-11-05T15:45:00Z",
+      "state": "delayed"
+    },
+    {
+      "rank": 3,
+      "symbol": "TSM",
+      "name": "Taiwan Semiconductor Manufacturing Company Limited",
+      "price": "298.40",
+      "changePct": "2.53",
+      "dayVolume": 15300200,
+      "providerTime": "2026-11-05T15:45:00Z",
+      "state": "delayed"
+    }
+  ],
+  "nextCursor": "eyJhIjogIlRTTSIsICJmIjogImZmZTVlMmY0NmJiMCJ9"
+}
+
+### GET /v1/stocks?exchange=NASDAQ&sector=Technology&limit=2
+-> 200
+{
+  "items": [
+    {
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "exchange": "NASDAQ",
+      "instrumentType": "common",
+      "sector": "Technology",
+      "active": true
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices, Inc.",
+      "exchange": "NASDAQ",
+      "instrumentType": "common",
+      "sector": "Technology",
+      "active": true
+    }
+  ],
+  "nextCursor": "eyJhIjogIkFNRCIsICJmIjogImMyMDQ2YTA5ZjExZCJ9"
+}
+
+### GET /v1/stocks?q=zzzz
+-> 200
+{
+  "items": [],
+  "nextCursor": null
+}
+
+### GET /v1/stocks/AAPL
+-> 200
+{
+  "symbol": "AAPL",
+  "name": "Apple Inc.",
+  "exchange": "NASDAQ",
+  "instrumentType": "common",
+  "sector": "Technology",
+  "active": true,
+  "industry": "Consumer Electronics",
+  "currency": "USD",
+  "country": "US",
+  "listedOn": "1980-12-12",
+  "delistedOn": null,
+  "latestPrice": {
+    "symbol": "AAPL",
+    "price": "271.40",
+    "previousClose": "268.95",
+    "change": "2.45",
+    "changePct": "0.91",
+    "currency": "USD",
+    "providerTime": "2026-11-05T15:45:00Z",
+    "state": "delayed",
+    "ageSeconds": 900
+  }
+}
+
+### GET /v1/stocks/XYZ/price
+-> 200
+{
+  "symbol": "XYZ",
+  "price": null,
+  "previousClose": "12.40",
+  "change": null,
+  "changePct": null,
+  "currency": "USD",
+  "providerTime": "2026-11-05T14:10:00Z",
+  "state": "unavailable",
+  "ageSeconds": 6600
+}
+
+### GET /v1/stocks/AAPL/history?from=2026-10-29&to=2026-11-04
+-> 200
+{
+  "symbol": "AAPL",
+  "interval": "1d",
+  "currency": "USD",
+  "bars": [
+    {
+      "tradeDate": "2026-10-29",
+      "open": "266.45",
+      "high": "268.95",
+      "low": "265.50",
+      "close": "267.55",
+      "volume": 49600000
+    },
+    {
+      "tradeDate": "2026-10-30",
+      "open": "266.80",
+      "high": "269.30",
+      "low": "265.85",
+      "close": "267.90",
+      "volume": 49700000
+    },
+    {
+      "tradeDate": "2026-11-02",
+      "open": "267.15",
+      "high": "269.65",
+      "low": "266.20",
+      "close": "268.25",
+      "volume": 49800000
+    },
+    {
+      "tradeDate": "2026-11-03",
+      "open": "267.50",
+      "high": "270.00",
+      "low": "266.55",
+      "close": "268.60",
+      "volume": 49900000
+    },
+    {
+      "tradeDate": "2026-11-04",
+      "open": "267.85",
+      "high": "270.35",
+      "low": "266.90",
+      "close": "268.95",
+      "volume": 50000000
+    }
+  ],
+  "nextCursor": null
+}
+
+### GET /v1/me/watchlist
+-> 200
+{
+  "itemCount": 0,
+  "maxItems": 100,
+  "items": []
+}
+
+### POST /v1/me/watchlist/items  body={"symbol": "MSFT"}
+-> 201
+{
+  "itemCount": 1,
+  "maxItems": 100,
+  "items": [
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "active": true,
+      "addedAt": "2026-11-05T16:00:00Z",
+      "latestPrice": {
+        "symbol": "MSFT",
+        "price": "512.30",
+        "previousClose": "509.80",
+        "change": "2.50",
+        "changePct": "0.49",
+        "currency": "USD",
+        "providerTime": "2026-11-05T15:45:00Z",
+        "state": "delayed",
+        "ageSeconds": 900
+      }
+    }
+  ]
+}
+
+### POST /v1/me/watchlist/items  body={"symbol": "MSFT"}
+-> 200
+{
+  "itemCount": 1,
+  "maxItems": 100,
+  "items": [
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "active": true,
+      "addedAt": "2026-11-05T16:00:00Z",
+      "latestPrice": {
+        "symbol": "MSFT",
+        "price": "512.30",
+        "previousClose": "509.80",
+        "change": "2.50",
+        "changePct": "0.49",
+        "currency": "USD",
+        "providerTime": "2026-11-05T15:45:00Z",
+        "state": "delayed",
+        "ageSeconds": 900
+      }
+    }
+  ]
+}
+
+### GET /v1/me/watchlist
+-> 200
+{
+  "itemCount": 1,
+  "maxItems": 100,
+  "items": [
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft Corporation",
+      "active": true,
+      "addedAt": "2026-11-05T16:00:00Z",
+      "latestPrice": {
+        "symbol": "MSFT",
+        "price": "512.30",
+        "previousClose": "509.80",
+        "change": "2.50",
+        "changePct": "0.49",
+        "currency": "USD",
+        "providerTime": "2026-11-05T15:45:00Z",
+        "state": "delayed",
+        "ageSeconds": 900
+      }
+    }
+  ]
+}
+
+### POST /v1/me/watchlist/items  body={"symbol": "MSFT", "userId": "auth0|u-777"}
+-> 400
+{
+  "error": {
+    "code": "invalid_request",
+    "message": "unknown field 'userId' is not accepted"
+  }
+}
+
+### DELETE /v1/me/watchlist/items/KO
+-> 404
+{
+  "error": {
+    "code": "watchlist_item_not_found",
+    "message": "This Stock is not in your Watchlist"
+  }
+}
+
+### GET /v1/stocks/aapl!
+-> 400
+{
+  "error": {
+    "code": "invalid_symbol",
+    "message": "symbol: String should match pattern '^[A-Z][A-Z0-9.\\-]{0,9}$'"
+  }
+}
+
+### GET /v1/stocks?limit=500
+-> 400
+{
+  "error": {
+    "code": "invalid_limit",
+    "message": "limit: Input should be less than or equal to 100"
+  }
+}
+
+### GET /v1/stocks/NOPE
+-> 404
+{
+  "error": {
+    "code": "stock_not_found",
+    "message": "No supported Stock has this symbol"
+  }
+}
+
+### GET /v1/me/watchlist  (no token)
+-> 401
+{
+  "error": {
+    "code": "authentication_required",
+    "message": "Sign in to use the Dashboard"
+  }
+}

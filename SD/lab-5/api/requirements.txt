@@ -1,0 +1,4 @@
+fastapi==0.162.0
+pydantic>=2.11
+PyYAML>=6.0
+# optional, only to run a local server: uvicorn>=0.30
