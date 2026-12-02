@@ -16,3 +16,7 @@
 | 6 | Documente de proiectare (sistem + colectarea prețurilor) | [lab-6](lab-6/) |
 | 7 | — | [lab-7](lab-7/) |
 | 8 | — | [lab-8](lab-8/) |
+
+## Proiectul de curs
+
+[Programări online la o clinică stomatologică](course-project/) — document cumulativ (produs, calitate, containere, date și API, defecțiuni, ADR-uri, riscuri).
