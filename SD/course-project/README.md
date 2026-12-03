@@ -437,3 +437,19 @@ iar outbox-ul garantează că fiecare programare confirmată are notificarea sal
 | Q-2 | Furnizorul SMS deduplică după o referință a clientului? | Citește documentația furnizorului ales | Inginerul backend | **Înainte de implementarea worker-ului** |
 | Q-3 | Autentificarea Pacientului prin cod SMS este acceptată de clinică? | Discuție cu administratorul | Proprietarul produsului | Înainte de acceptarea designului |
 | Q-4 | Ce se întâmplă cu programările când un medic se îmbolnăvește? | Definește fluxul „anulare în masă + SMS” | Proprietarul produsului | Poate rămâne pentru v2 |
+
+---
+
+## Lab 6 — documente de proiectare
+
+Metoda din Lecția 10 aplicată proiectului, în două documente legate între ele:
+
+| Document | Nivel | Conținut |
+|----------|-------|----------|
+| [SYSTEM-DESIGN.md](SYSTEM-DESIGN.md) | Înalt, întregul sistem | Problemă și domeniu, cerințe `MUST`/`SHOULD`/`MUST NOT`, ținte de calitate, System View + Container View, rezervarea la limita sistemului și căderile dependențelor, aplicație modulară vs. microservicii + ADR-P3, riscuri și întrebări |
+| [FEATURE-DESIGN.md](FEATURE-DESIGN.md) | Mediu, o funcționalitate | Rezervarea unui interval fără suprapuneri, cu `Idempotency-Key` și confirmare SMS prin outbox: date și reguli, calea normală, răspuns pierdut + timeout SMS, constrângere de excludere vs. `SLOT` pre-generate, teste, riscuri |
+
+- **ADR-P3 (sistem):** o aplicație modulară cu o singură bază PostgreSQL. Motiv decisiv:
+  Q-CONS-1 se garantează cu o constrângere locală. Cost: baza de date este un punct comun de cădere.
+- **Funcționalitate:** confirmă ADR-P1 și ADR-P2; cheia de idempotență se salvează în aceeași
+  tranzacție cu programarea și cu notificările din outbox.
